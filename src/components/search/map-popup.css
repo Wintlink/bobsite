@@ -1,0 +1,115 @@
+/* ----------------------------------------------------------------------------
+ * ProLodges — Leaflet popup card (imported from LeafletMap.tsx)
+ * Restyles the default Leaflet popup into a photo-first listing card:
+ * no white padding artifacts, rounded 18px, scale-in entrance, circular
+ * close button floating over the cover photo.
+ * ------------------------------------------------------------------------- */
+
+@keyframes pl-popup-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pl-popup-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Card shell — kill the default white chrome entirely */
+.leaflet-container .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow:
+    0 24px 56px -20px rgba(33, 48, 62, 0.55),
+    0 0 0 1px rgba(33, 48, 62, 0.06);
+  transform-origin: 50% 100%;
+  animation: pl-popup-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.leaflet-container .leaflet-popup-content {
+  margin: 0;
+  width: 270px !important;
+  line-height: 1.45;
+}
+
+.leaflet-container .leaflet-popup-content p {
+  margin: 0;
+}
+
+/* Tip fades in with the card */
+.leaflet-container .leaflet-popup-tip-container {
+  animation: pl-popup-fade 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.leaflet-container .leaflet-popup-tip {
+  background: #ffffff;
+  box-shadow: 0 24px 50px -22px rgba(33, 48, 62, 0.5);
+}
+
+/* Close button → small circular white button floating over the photo */
+.leaflet-container a.leaflet-popup-close-button {
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #21303e;
+  font: 700 15px/1 ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 4px 12px -4px rgba(33, 48, 62, 0.45);
+  transition:
+    transform 0.2s var(--ease-out-expo),
+    background-color 0.2s ease;
+  animation: pl-popup-fade 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.leaflet-container a.leaflet-popup-close-button span {
+  line-height: 1;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  background: #ffffff;
+  color: #21303e;
+  transform: scale(1.1);
+}
+
+.leaflet-container a.leaflet-popup-close-button:focus-visible {
+  outline: 2px solid #3d84ba;
+  outline-offset: 2px;
+}
+
+/* Links inside the popup keep the card's own colors (Leaflet defaults to blue) */
+.leaflet-container .leaflet-popup-content a {
+  color: inherit;
+}
+
+.leaflet-container .leaflet-popup-content a.pl-popup-cta {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-container .leaflet-popup-content-wrapper,
+  .leaflet-container .leaflet-popup-tip-container,
+  .leaflet-container a.leaflet-popup-close-button {
+    animation: none;
+  }
+}
